@@ -19,3 +19,11 @@ yarn-error.log
 /.idea
 /.vscode
 /.zed
+/.claude/settings.local.json
+/.claude/sounds
+/.claude/user-prompt-submit-log.txt
+/.claude/sound-hook-debug.log
+/.venv
+/site
+__pycache__/
+tools/doc_generator/.cache.json

@@ -1,0 +1,51 @@
+site_name: arpm_test Docs
+site_description: Documentation for the arpm_test Laravel application
+repo_url: https://github.com/laravel/laravel
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+
+nav:
+  - Overview: index.md
+  - Non-technical Overview: non-technical/overview.md
+  - User Guide:
+      - Viewing Orders: user-guide/viewing-orders.md
+  - Technical Documentation:
+      - Architecture: technical/architecture.md
+      - Project Structure: technical/structure.md
+      - Current State & WIP: technical/current-state.md
+      - Conventions: technical/conventions.md
+      - Dev Commands: technical/dev-commands.md
+      - Source Reference: technical/source-reference.md
+      - Permissions: technical/permissions.md
+  - API Reference:
+      - Orders: api/orders.md

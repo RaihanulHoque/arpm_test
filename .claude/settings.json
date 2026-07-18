@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(python tools/generate_docs.py*)",
+      "Bash(php tools/hooks/post_edit_docs.php*)",
+      "Bash(vendor/bin/pint*)",
+      "Bash(php artisan scribe:generate*)",
+      "Bash(python -m py_compile*)"
+    ],
+    "deny": [
+      "Bash(rm -rf*)",
+      "Bash(git push*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean*)",
+      "Edit(vendor/**)",
+      "Edit(.env)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "PINT=\"${CLAUDE_PROJECT_DIR}/vendor/bin/pint\" php -r '$d=json_decode(file_get_contents(\"php://stdin\"),true);$f=$d[\"tool_input\"][\"file_path\"]??null;if($f && preg_match(\"/\\.php$/i\",$f) && is_file($f)){passthru(\"php \".escapeshellarg(getenv(\"PINT\")).\" \".escapeshellarg($f));}' 2>/dev/null || true",
+            "statusMessage": "Formatting PHP with Pint..."
+          },
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "cd \"${CLAUDE_PROJECT_DIR}\" && php tools/hooks/post_edit_docs.php 2>/dev/null || true",
+            "timeout": 150,
+            "statusMessage": "Regenerating source-reference docs..."
+          }
+        ]
+      }
+    ]
+  }
+}
